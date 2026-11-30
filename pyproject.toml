@@ -38,14 +38,14 @@ classifiers = ["Development Status :: 6 - Mature",
                "Topic :: Utilities",
                "Typing :: Typed"]
 
-requires-python=">=3.10"
+requires-python=">=3.11"
 # also requires libsepol.so and libselinux.so.
 dependencies = []
 
 optional-dependencies.analysis = ["networkx>=2.6",
                                   "pygraphviz"]
 optional-dependencies.gui = ["PyQt6"]
-optional-dependencies.mcp = ["fastmcp>=2.0"]
+optional-dependencies.mcp = ["fastmcp>=4.0"]
 optional-dependencies.test = ["tox"]
 
 [tool.setuptools]
@@ -178,10 +178,8 @@ ignore-patterns = ["^\\.#"]
 # pygtk.require().
 # init-hook =
 
-# Use multiple processes to speed up Pylint. Specifying 0 will auto-detect the
-# number of processors available to use, and will cap the count on Windows to
-# avoid hangs.
-jobs = 0
+# Run serially until dill supports Python 3.15, which removed co_lnotab.
+jobs = 1
 
 # Control the amount of potential inferred values when inferring a single object.
 # This can help the performance when dealing with large functions or complex,
